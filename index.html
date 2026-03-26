@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElevenLabs Voice Samples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- Hidden off-screen container for avatar WebRTC video -->
+  <div id="hidden-container" aria-hidden="true"></div>
+
+  <header>
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="6" width="20" height="12" rx="3" fill="#FF5C00" opacity="0.2"/>
+        <path d="M8 9v6M11 7v10M14 9v6M17 11v4" stroke="#FF5C00" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      ElevenLabs Voice Samples
+    </div>
+  </header>
+
+  <!-- ── Setup view ─────────────────────────────── -->
+  <main id="setup-view">
+    <div class="card">
+      <div class="card-header">
+        <h1>Generate Voice Samples</h1>
+        <p class="subtitle">
+          Creates one MP3 per voice by recording the avatar speaking a sample sentence over WebRTC.
+          Files will download automatically to your browser's Downloads folder.
+        </p>
+      </div>
+
+      <div class="fields">
+        <label class="field">
+          <span class="field-label">Kaltura Session (KS)</span>
+          <textarea id="ks-input" placeholder="Paste your KS here..." rows="3" spellcheck="false"></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Avatar ID</span>
+          <input type="text" id="avatar-id-input" placeholder="e.g. avatar-abc123" spellcheck="false" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">
+            Voice IDs
+            <span class="note">— one per line · eself- IDs are automatically skipped</span>
+          </span>
+          <textarea id="voice-ids-input" placeholder="voice-abc&#10;voice-def&#10;voice-ghi" rows="7" spellcheck="false"></textarea>
+        </label>
+
+        <div class="sentence-box">
+          <span class="field-label">Sample sentence</span>
+          <blockquote id="sentence-preview"></blockquote>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <button id="generate-btn" class="btn-accent btn-full">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Generate Samples
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Progress view ──────────────────────────── -->
+  <main id="progress-view" style="display:none">
+    <div class="card">
+      <div class="card-header">
+        <h1>Generating Samples</h1>
+        <p id="progress-summary" class="subtitle">Starting…</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-fill"></div>
+      </div>
+
+      <ul id="voice-list" class="voice-list"></ul>
+
+      <div class="progress-footer">
+        <button id="back-btn" class="btn-ghost" style="display:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Start Over
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "elevenlabs-voice-samples",
+  "version": "1.0.0",
+  "description": "Generate MP3 voice samples via Kaltura Avatar SDK",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@unisphere/models-sdk-js": "latest"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
